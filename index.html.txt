@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Talk Money To Me — Money Mood</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  margin:0;
+  font-family:'Inter',system-ui,sans-serif;
+  background:#0c0d11;
+  color:#ffffff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+.brochure{
+  width:95%;
+  max-width:1200px;
+  height:95vh;
+  background:#12141c;
+  border-radius:24px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 30px 70px rgba(0,0,0,0.6);
+}
+
+.pages{
+  display:flex;
+  width:500%;
+  height:100%;
+  transition:transform 0.6s ease;
+}
+
+.page{
+  width:100%;
+  flex-shrink:0;
+  padding:34px;
+  overflow-y:auto;
+}
+
+.page h1{
+  font-size:clamp(32px,5vw,52px);
+  margin-bottom:12px;
+  letter-spacing:-2px;
+}
+
+.page h2{
+  font-size:clamp(24px,4vw,34px);
+  margin-bottom:12px;
+}
+
+.page p{
+  font-size:16px;
+  line-height:1.7;
+  opacity:0.88;
+}
+
+.hero-text{
+  max-width:720px;
+  margin-top:30px;
+}
+
+.hero-text p{
+  margin-bottom:18px;
+}
+
+.placeholder{
+  margin:24px 0;
+  border-radius:18px;
+  overflow:hidden;
+  aspect-ratio:16/5;
+  max-height:220px;
+  background:#1b1d27;
+}
+
+.placeholder img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.mood-tag{
+  display:inline-flex;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+  opacity:0.8;
+}
+
+.scenario-box{
+  margin-top:28px;
+  padding:24px;
+  border-radius:18px;
+  background:linear-gradient(
+    135deg,
+    rgba(255,255,255,0.03),
+    rgba(255,255,255,0.01)
+  );
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+.scenario-box h3{
+  margin-bottom:14px;
+  font-size:18px;
+}
+
+.selection-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:24px;
+}
+
+.choice{
+  flex:1 1 calc(50% - 16px);
+  min-width:240px;
+  background:#171922;
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:18px;
+  padding:20px;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.choice:hover{
+  transform:translateY(-4px);
+  border-color:rgba(241,90,41,0.4);
+  box-shadow:0 10px 30px rgba(241,90,41,0.18);
+}
+
+.choice h4{
+  margin-bottom:8px;
+  font-size:18px;
+}
+
+.choice p{
+  font-size:14px;
+  opacity:0.72;
+}
+
+.response{
+  margin-top:24px;
+  padding:22px;
+  border-radius:18px;
+  background:rgba(241,90,41,0.08);
+  border:1px solid rgba(241,90,41,0.18);
+  display:none;
+}
+
+.response.active{
+  display:block;
+}
+
+.response h3{
+  margin-bottom:10px;
+}
+
+.truth-box{
+  margin-top:28px;
+  padding:22px;
+  border-radius:18px;
+  background:#161821;
+}
+
+.truth-box h3{
+  margin-bottom:12px;
+}
+
+.truth-box p{
+  margin-bottom:12px;
+}
+
+.cta-box{
+  margin-top:28px;
+  padding:22px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.02);
+}
+
+.cta-box button{
+  margin-top:16px;
+}
+
+.nav{
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:0 24px;
+}
+
+button{
+  background:#F15A29;
+  border:none;
+  color:white;
+  padding:12px 18px;
+  border-radius:18px;
+  cursor:pointer;
+  font-size:14px;
+  transition:0.3s ease;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(241,90,41,0.4);
+}
+
+@media(max-width:768px){
+
+  .choice{
+    flex:1 1 100%;
+  }
+
+  .page{
+    padding:22px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="brochure">
+
+<div class="pages" id="pages">
+
+<!-- PAGE 1 -->
+
+<div class="page">
+
+<div class="mood-tag">Talk Money To Me</div>
+
+<h1>Money Mood</h1>
+
+<div class="hero-text">
+
+<p>
+People don’t interact with money in neutral states.
+</p>
+
+<p>
+They interact with it through emotional conditions that shape decisions.
+</p>
+
+<p>
+Your financial behavior shifts depending on your internal state.
+</p>
+
+<p>
+You don’t spend the same when you are:
+<br><br>
+stressed<br>
+excited<br>
+tired<br>
+pressured<br>
+hopeful
+</p>
+
+</div>
+
+<div class="placeholder">
+<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1400&auto=format&fit=crop">
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page">
+
+<div class="mood-tag">Mood 01</div>
+
+<h2>Stress</h2>
+
+<div class="placeholder">
+<img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1400&auto=format&fit=crop">
+</div>
+
+<div class="scenario-box">
+
+<h3>Scenario</h3>
+
+<p>
+You’ve had a frustrating week.
+<br><br>
+It’s late.
+<br><br>
+You finally sit down with your phone for “just a few minutes.”
+</p>
+
+<div class="selection-grid">
+
+<div class="choice" onclick="showResponse('stress1')">
+<h4>🍔 Something comforting</h4>
+<p>A small indulgence feels deserved right now.</p>
+</div>
+
+<div class="choice" onclick="showResponse('stress2')">
+<h4>🛍 Something exciting</h4>
+<p>You want to feel different than you did all day.</p>
+</div>
+
+<div class="choice" onclick="showResponse('stress3')">
+<h4>🚫 Nothing</h4>
+<p>You avoid looking at money completely when stressed.</p>
+</div>
+
+<div class="choice" onclick="showResponse('stress4')">
+<h4>⚡ Fast convenience</h4>
+<p>Anything that removes effort wins.</p>
+</div>
+
+</div>
+
+<div id="stress1" class="response">
+<h3>Pattern Insight</h3>
+<p>
+Stress spending is often emotional relief spending.
+The purchase is usually not the real need.
+</p>
+</div>
+
+<div id="stress2" class="response">
+<h3>Pattern Insight</h3>
+<p>
+Excitement can temporarily override emotional heaviness.
+Money becomes a shortcut to feeling different.
+</p>
+</div>
+
+<div id="stress3" class="response">
+<h3>Pattern Insight</h3>
+<p>
+Some people disconnect from money entirely under stress.
+Avoidance can feel safer than awareness.
+</p>
+</div>
+
+<div id="stress4" class="response">
+<h3>Pattern Insight</h3>
+<p>
+Stress lowers resistance to convenience decisions.
+Ease becomes more important than planning.
+</p>
+</div>
+
+</div>
+
+<div class="truth-box">
+
+<h3>Financial Truth</h3>
+
+<p>
+Most emotional spending is not about irresponsibility.
+</p>
+
+<p>
+It is about regulation, relief, and temporary comfort.
+</p>
+
+</div>
+
+<div class="cta-box">
+
+<h3>Awareness Shift</h3>
+
+<p>
+The goal is not guilt.
+<br><br>
+It is recognizing when stress is making financial decisions for you.
+</p>
+
+<button>Explore Spending Awareness</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page">
+
+<div class="mood-tag">Mood 02</div>
+
+<h2>Exhaustion</h2>
+
+<div class="placeholder">
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1400&auto=format&fit=crop">
+</div>
+
+<div class="scenario-box">
+
+<h3>Scenario</h3>
+
+<p>
+You’re tired.
+<br><br>
+Cooking feels exhausting.
+Planning feels far away.
+</p>
+
+<div class="selection-grid">
+
+<div class="choice">
+<h4>🍱 Order food</h4>
+<p>Convenience feels worth the extra cost.</p>
+</div>
+
+<div class="choice">
+<h4>🚖 Pay for ease</h4>
+<p>You choose whatever requires the least effort.</p>
+</div>
+
+<div class="choice">
+<h4>🛌 Delay everything</h4>
+<p>You avoid making money decisions entirely.</p>
+</div>
+
+<div class="choice">
+<h4>📦 Quick purchases</h4>
+<p>You buy now because thinking feels tiring.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="truth-box">
+
+<h3>Financial Truth</h3>
+
+<p>
+Exhausted people optimize for relief, not efficiency.
+</p>
+
+</div>
+
+<div class="cta-box">
+
+<h3>Awareness Shift</h3>
+
+<p>
+Convenience is not failure.
+<br><br>
+Unconscious repetition is the real cost.
+</p>
+
+<button>Build Better Habits</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page">
+
+<div class="mood-tag">Mood 03</div>
+
+<h2>Excitement</h2>
+
+<div class="placeholder">
+<img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1400&auto=format&fit=crop">
+</div>
+
+<div class="scenario-box">
+
+<h3>Scenario</h3>
+
+<p>
+You just got paid.
+<br><br>
+Suddenly everything feels possible.
+</p>
+
+<div class="selection-grid">
+
+<div class="choice">
+<h4>🛍 Upgrade something</h4>
+<p>You immediately think about improving your lifestyle.</p>
+</div>
+
+<div class="choice">
+<h4>🎉 Celebrate first</h4>
+<p>You want to enjoy the feeling before planning.</p>
+</div>
+
+<div class="choice">
+<h4>📱 Browse endlessly</h4>
+<p>Your desires suddenly feel urgent.</p>
+</div>
+
+<div class="choice">
+<h4>💰 Save immediately</h4>
+<p>You feel motivated to become responsible.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="truth-box">
+
+<h3>Financial Truth</h3>
+
+<p>
+Overspending often happens in optimism, not recklessness.
+</p>
+
+</div>
+
+<div class="cta-box">
+
+<h3>Awareness Shift</h3>
+
+<p>
+Celebration matters.
+<br><br>
+But excitement should not make every desire feel urgent.
+</p>
+
+<button>Start Saving With Intention</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page">
+
+<div class="mood-tag">Final Reflection</div>
+
+<h2>Awareness</h2>
+
+<div class="placeholder">
+<img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1400&auto=format&fit=crop">
+</div>
+
+<div class="truth-box">
+
+<h3>The Shift</h3>
+
+<p>
+Financial literacy is not only about budgeting.
+</p>
+
+<p>
+It is also understanding the emotional conditions behind financial behavior.
+</p>
+
+<p>
+The goal is not to remove emotion from money.
+</p>
+
+<p>
+It is to recognize which emotion is driving it.
+</p>
+
+</div>
+
+<div class="cta-box">
+
+<h3>Talk Money To Me</h3>
+
+<p>
+A reflective financial literacy series exploring behavior, emotion, and awareness through money.
+</p>
+
+<button>Continue Exploring</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="nav">
+<button onclick="prevPage()">← Back</button>
+<button onclick="nextPage()">Next →</button>
+</div>
+
+</div>
+
+<script>
+
+let currentPage = 0;
+const pages = document.getElementById("pages");
+const totalPages = 5;
+
+function updatePage(){
+  pages.style.transform = `translateX(-${currentPage * 100}%)`;
+}
+
+function nextPage(){
+  if(currentPage < totalPages - 1){
+    currentPage++;
+    updatePage();
+  }
+}
+
+function prevPage(){
+  if(currentPage > 0){
+    currentPage--;
+    updatePage();
+  }
+}
+
+function showResponse(id){
+
+  document.querySelectorAll('.response').forEach(el=>{
+    el.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+}
+
+</script>
+
+</body>
+</html>
